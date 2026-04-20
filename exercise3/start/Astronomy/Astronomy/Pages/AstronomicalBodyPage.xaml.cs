@@ -1,7 +1,21 @@
+using Astronomy.Pages;
+
 namespace Astronomy.Pages;
 
+[QueryProperty(nameof(AstroName), "astroName")]
 public partial class AstronomicalBodyPage : ContentPage
 {
+    private string _astroName;
+
+    public string AstroName
+    {
+        get => _astroName;
+        set
+        {
+            _astroName = value;
+            UpdateAstroBodyUI(_astroName);
+        }
+    }
 
     public AstronomicalBodyPage()
     {
@@ -13,7 +27,6 @@ public partial class AstronomicalBodyPage : ContentPage
         AstronomicalBody body = FindAstroData(astroName);
 
         Title = body.Name;
-
         lblIcon.Text = body.EmojiIcon;
         lblName.Text = body.Name;
         lblMass.Text = body.Mass;
@@ -29,7 +42,7 @@ public partial class AstronomicalBodyPage : ContentPage
             "earth" => SolarSystemData.Earth,
             "moon" => SolarSystemData.Moon,
             "sun" => SolarSystemData.Sun,
-            _ => throw new ArgumentException()
+            _ => throw new ArgumentException($"Unknown body: {astronomicalBodyName}")
         };
     }
 }
